@@ -18,6 +18,19 @@ def average_cost(expenses, members):
     return total_cost(expenses) / len(members)
 
 
+def paid_by(name, expenses):
+    return sum(amount for _, payer, amount in expenses if payer == name)
+
+
+def balances(expenses, members):
+    """正數代表可以收回，負數代表還要補付。"""
+    average = average_cost(expenses, members)
+    return {name: paid_by(name, expenses) - average for name in members}
+
+
 if __name__ == "__main__":
     print(f"總花費：{total_cost(EXPENSES)} 元")
     print(f"平均每人：{average_cost(EXPENSES, MEMBERS):.2f} 元")
+    for name, money in balances(EXPENSES, MEMBERS).items():
+        status = "可收回" if money >= 0 else "需補付"
+        print(f"{name}：{status} {abs(money):.2f} 元")
