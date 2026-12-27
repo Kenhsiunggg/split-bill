@@ -22,8 +22,17 @@ def paid_by(name, expenses):
     return sum(amount for _, payer, amount in expenses if payer == name)
 
 
+def check_expenses(expenses, members):
+    for item, payer, amount in expenses:
+        if payer not in members:
+            raise ValueError(f"{item}：付款人 {payer} 不在成員名單中")
+        if type(amount) is not int or amount <= 0:
+            raise ValueError(f"{item}：金額必須是大於 0 的整數")
+
+
 def balances(expenses, members):
     """正數代表可以收回，負數代表還要補付。"""
+    check_expenses(expenses, members)
     average = average_cost(expenses, members)
     return {name: paid_by(name, expenses) - average for name in members}
 
