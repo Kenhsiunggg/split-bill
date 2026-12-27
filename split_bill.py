@@ -14,5 +14,10 @@ def total_cost(expenses):
     return sum(amount for _, _, amount in expenses)
 
 
+def average_cost(expenses, members):
+    return total_cost(expenses) / len(members)
+
+
 if __name__ == "__main__":
     print(f"總花費：{total_cost(EXPENSES)} 元")
+    print(f"平均每人：{average_cost(EXPENSES, MEMBERS):.2f} 元")
