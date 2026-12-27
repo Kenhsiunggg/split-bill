@@ -41,7 +41,7 @@ def balances(expenses, members):
     """正數代表可以收回，負數代表還要補付。"""
     check_expenses(expenses, members)
     shares = split_shares(expenses, members)
-    return {name: paid_by(name, expenses) - shares[name] for name in members}
+    return {name: shares[name] - paid_by(name, expenses) for name in members}
 
 
 def main():
